@@ -1,0 +1,438 @@
+{
+  "name": "grokcode",
+  "displayName": "Grok Code",
+  "description": "Grok coding assistant for VS Code — agent tools, plan mode, subagents, skills, MCP. xAI Grok.",
+  "version": "0.1.0",
+  "publisher": "xrquic",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#0f0f14",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xrquic/GrokCode"
+  },
+  "bugs": {
+    "url": "https://github.com/xrquic/GrokCode/issues"
+  },
+  "homepage": "https://github.com/xrquic/GrokCode#readme",
+  "engines": {
+    "vscode": "^1.98.0"
+  },
+  "categories": [
+    "AI",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "grok",
+    "xai",
+    "ai",
+    "chat",
+    "agent",
+    "coding",
+    "assistant",
+    "mcp",
+    "copilot"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onWebviewPanel:grokcode.editorPanel"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "grokcode",
+          "title": "Grok Code",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "grokcode": [
+        {
+          "type": "webview",
+          "id": "grokcode.chatView",
+          "name": "Grok Code",
+          "icon": "media/icon.svg",
+          "contextualTitle": "Grok Code"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "grokcode.open",
+        "title": "Grok Code: Open",
+        "icon": {
+          "light": "media/icon.svg",
+          "dark": "media/icon.svg"
+        }
+      },
+      {
+        "command": "grokcode.openActive",
+        "title": "Grok Code: Open in Active Editor Group",
+        "icon": "$(window)"
+      },
+      {
+        "command": "grokcode.openSidebar",
+        "title": "Grok Code: Focus Sidebar",
+        "icon": "$(layout-sidebar-left)"
+      },
+      {
+        "command": "grokcode.newChat",
+        "title": "Grok Code: New Chat",
+        "icon": "$(add)"
+      },
+      {
+        "command": "grokcode.login",
+        "title": "Grok Code: Sign In with Grok"
+      },
+      {
+        "command": "grokcode.loginDevice",
+        "title": "Grok Code: Sign In (Device Code)"
+      },
+      {
+        "command": "grokcode.setToken",
+        "title": "Grok Code: Paste Token (Advanced)"
+      },
+      {
+        "command": "grokcode.setProxy",
+        "title": "Grok Code: Set Proxy"
+      },
+      {
+        "command": "grokcode.openConfigFolder",
+        "title": "Grok Code: Open Config Folder"
+      },
+      {
+        "command": "grokcode.signOut",
+        "title": "Grok Code: Sign Out"
+      },
+      {
+        "command": "grokcode.addFileContext",
+        "title": "Grok Code: Add File to Context"
+      },
+      {
+        "command": "grokcode.addSelectionContext",
+        "title": "Grok Code: Add Selection to Context"
+      },
+      {
+        "command": "grokcode.undoLastEdits",
+        "title": "Grok Code: Undo Last Agent Edits"
+      },
+      {
+        "command": "grokcode.compactHistory",
+        "title": "Grok Code: Compact Chat History"
+      },
+      {
+        "command": "grokcode.mcpReload",
+        "title": "Grok Code: Reload MCP Servers"
+      },
+      {
+        "command": "grokcode.mcpOpenConfig",
+        "title": "Grok Code: Open MCP Config"
+      },
+      {
+        "command": "grokcode.diff.accept",
+        "title": "Grok Code: Accept Proposed Diff",
+        "icon": "$(check)"
+      },
+      {
+        "command": "grokcode.diff.reject",
+        "title": "Grok Code: Reject Proposed Diff",
+        "icon": "$(close)"
+      },
+      {
+        "command": "grokcode.diff.acceptHunk",
+        "title": "Grok Code: Accept Diff Hunk"
+      },
+      {
+        "command": "grokcode.hooksOpenConfig",
+        "title": "Grok Code: Open Hooks Config"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "grokcode.open",
+        "key": "ctrl+shift+g",
+        "mac": "cmd+shift+g"
+      },
+      {
+        "command": "grokcode.addSelectionContext",
+        "key": "alt+g",
+        "when": "editorTextFocus"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "grokcode.open",
+          "when": "view == grokcode.chatView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "grokcode.openActive",
+          "when": "view == grokcode.chatView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "grokcode.newChat",
+          "when": "view == grokcode.chatView",
+          "group": "navigation@3"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "grokcode.open",
+          "group": "navigation@90",
+          "when": "true"
+        },
+        {
+          "command": "grokcode.diff.accept",
+          "group": "navigation@1",
+          "when": "resourceScheme == grokcode-diff"
+        },
+        {
+          "command": "grokcode.diff.reject",
+          "group": "navigation@2",
+          "when": "resourceScheme == grokcode-diff"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "grokcode.open",
+          "group": "navigation"
+        },
+        {
+          "command": "grokcode.openActive",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "grokcode.addSelectionContext",
+          "group": "grokcode@1",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "grokcode.addFileContext",
+          "group": "grokcode@2"
+        },
+        {
+          "command": "grokcode.open",
+          "group": "grokcode@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "grokcode.open",
+          "group": "navigation@90"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "grokcode.open"
+        },
+        {
+          "command": "grokcode.openActive"
+        },
+        {
+          "command": "grokcode.openSidebar"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Grok Code",
+      "properties": {
+        "grokcode.model": {
+          "type": "string",
+          "default": "grok-4.5",
+          "enum": [
+            "grok-4.5",
+            "grok-4-1-fast",
+            "grok-4",
+            "grok-3",
+            "grok-3-mini",
+            "grok-code-fast-1"
+          ],
+          "description": "Model ID for chat completions."
+        },
+        "grokcode.baseUrl": {
+          "type": "string",
+          "default": "https://api.x.ai/v1",
+          "description": "OpenAI-compatible API base URL."
+        },
+        "grokcode.includeActiveFile": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically include the active editor file in context."
+        },
+        "grokcode.doNotLinkFiles": {
+          "type": "boolean",
+          "default": false,
+          "description": "When true, never attach workspace files or the active editor as context."
+        },
+        "grokcode.maxContextChars": {
+          "type": "number",
+          "default": 16000,
+          "description": "Budget for Claude-style light context (environment, path index, project rules AGENTS.md/CLAUDE.md, small user selections). Full files are NOT dumped — the agent uses read_file. Lower = fewer tokens."
+        },
+        "grokcode.autoCompact": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-compact when usage reaches autoCompactThresholdPercent of the model context window (default 75%). Manual: /compact [focus]. UI transcript stays full."
+        },
+        "grokcode.autoCompactThresholdPercent": {
+          "type": "number",
+          "default": 75,
+          "minimum": 50,
+          "maximum": 99,
+          "description": "Auto-compact when usage ≥ this percent of the model context window (default 75; Grok Build uses 85)."
+        },
+        "grokcode.compactThresholdOverride": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000000,
+          "description": "If > 0, absolute auto-compact threshold in tokens (ignores percent). 0 = use autoCompactThresholdPercent."
+        },
+        "grokcode.keepRecentUserTurns": {
+          "type": "number",
+          "default": 2,
+          "minimum": 0,
+          "maximum": 20,
+          "description": "After compact, keep this many most recent user turns as raw API messages (plus the summary)."
+        },
+        "grokcode.compactModel": {
+          "type": "string",
+          "default": "",
+          "description": "Optional model id for the compact LLM call. Empty = use the session chat model."
+        },
+        "grokcode.pruning.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Grok Build–style tool-result pruning before compact and on history prepare."
+        },
+        "grokcode.pruning.keepLastNTurns": {
+          "type": "number",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 50,
+          "description": "Recent user turns whose tool results are never pruned."
+        },
+        "grokcode.pruning.softTrimThreshold": {
+          "type": "number",
+          "default": 2500,
+          "minimum": 500,
+          "maximum": 100000,
+          "description": "Tool results longer than this (chars) are soft-trimmed when outside keepLastNTurns."
+        },
+        "grokcode.pruning.softTrimHead": {
+          "type": "number",
+          "default": 800,
+          "minimum": 100,
+          "maximum": 50000,
+          "description": "Characters kept from the start of a soft-trimmed tool result."
+        },
+        "grokcode.pruning.softTrimTail": {
+          "type": "number",
+          "default": 800,
+          "minimum": 100,
+          "maximum": 50000,
+          "description": "Characters kept from the end of a soft-trimmed tool result."
+        },
+        "grokcode.pruning.hardClearAgeTurns": {
+          "type": "number",
+          "default": 6,
+          "minimum": 2,
+          "maximum": 200,
+          "description": "Tool results older than this many user turns are replaced with a short placeholder."
+        },
+        "grokcode.useCtrlEnterToSend": {
+          "type": "boolean",
+          "default": false,
+          "description": "When true, Enter inserts a newline and Ctrl/Cmd+Enter sends."
+        },
+        "grokcode.subagents.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Allow the main agent to spawn subagents (spawn_subagent / explore / plan / review)."
+        },
+        "grokcode.subagents.maxConcurrent": {
+          "type": "number",
+          "default": 4,
+          "minimum": 1,
+          "maximum": 12,
+          "description": "Max concurrent running/queued subagents per session (extra spawns wait or error after 60s)."
+        },
+        "grokcode.reasoningEffort": {
+          "type": "string",
+          "default": "medium",
+          "enum": [
+            "",
+            "low",
+            "medium",
+            "high"
+          ],
+          "enumDescriptions": [
+            "Omit reasoning_effort (API default)",
+            "Faster, less thinking",
+            "Balanced",
+            "Deep reasoning"
+          ],
+          "description": "Reasoning effort for models like grok-4.5. Shown as thinking stream in the UI when the API returns reasoning_content."
+        },
+        "grokcode.tools.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable agent tools (read/write/grep/terminal). When false, chat is text-only."
+        },
+        "grokcode.tools.allowWrite": {
+          "type": "boolean",
+          "default": true,
+          "description": "Allow write_file and str_replace tools to modify workspace files."
+        },
+        "grokcode.tools.allowTerminal": {
+          "type": "boolean",
+          "default": true,
+          "description": "Allow run_terminal tool to execute shell commands in the workspace."
+        },
+        "grokcode.tools.maxSteps": {
+          "type": "number",
+          "default": 192,
+          "minimum": 1,
+          "maximum": 192,
+          "description": "Max main-agent tool rounds per user message (subagents use a lower built-in cap)."
+        },
+        "grokcode.mcp.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable MCP tools from ~/.grok/grokcode/mcp.json (merged into the agent tool list)."
+        },
+        "grokcode.webSearch.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable web_search and web_fetch tools for internet lookup."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --no-dependencies --allow-missing-repository",
+    "publish:vsce": "vsce publish --no-dependencies",
+    "test:smoke": "npm run compile && node scripts/smoke-test.js",
+    "test": "npm run test:smoke"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.1",
+    "@types/vscode": "^1.98.0",
+    "@vscode/vsce": "^3.2.2",
+    "typescript": "^5.9.3"
+  }
+}

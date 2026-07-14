@@ -1,0 +1,33 @@
+# Dependencies & build
+node_modules/
+out/
+*.vsix
+*.tsbuildinfo
+
+# Secrets & local auth (never commit)
+auth.command.txt
+credits.bin
+.env
+.env.*
+*.pem
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+*.swp
+*~
+
+# Local dumps / scratch
+tmp/
+temp/
+.cache/
+
+# Optional local screenshots (keep media/icon.*)
+Screenshot_*.png
+screenshots/
+
+# Local agent/MCP cache (not part of the extension)
+mcps/
