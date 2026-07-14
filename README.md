@@ -212,18 +212,6 @@ Issues and PRs are welcome.
 
 No CLA. Be kind in reviews.
 
----
-
-## Roadmap (honest)
-
-Done in **0.1.0**: agent loop, plan mode, permissions, checkpoints, subagents, skills/plugins, MCP, resume-after-reload, smoke tests.
-
-Next likely areas: stronger worktree isolation, richer multi-file diff review, marketplace polish.
-
-See [CHANGELOG.md](CHANGELOG.md) for releases.
-
----
-
 ## License
 
 [MIT](LICENSE) — use it, fork it, ship it.
